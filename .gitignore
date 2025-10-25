@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+ENV/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# 上传文件和输出
+uploads/
+outputs/
+extracted_images/
+upload_files/
+instance/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+.pytest_cache/
+
+# 环境变量
+.env
+.env.local
+
+# 测试生成的PPT文件
+test_*.pptx
+*_讲评PPT.pptx
+
+# 备份文件
+*.bak
+

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>题析通 - 专为K12教师打造的智能试卷解析与展示工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 左侧导航栏 -->
+    <aside class="sidebar">
+        <!-- Logo区域 -->
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">题析通</span>
+            </div>
+        </div>
+
+        <!-- 标签页切换 -->
+        <div class="sidebar-tabs">
+            <button class="tab-btn active" data-tab="upload">
+                <span class="tab-icon">📤</span>
+                <span class="tab-label">上传解析</span>
+            </button>
+            <button class="tab-btn" data-tab="history">
+                <span class="tab-icon">📋</span>
+                <span class="tab-label">试卷导航</span>
+            </button>
+        </div>
+
+        <!-- 标签页内容容器 -->
+        <div class="sidebar-content">
+            <!-- 上传解析标签页 -->
+            <div class="tab-panel active" id="uploadTab">
+                <!-- 上传区域 -->
+                <div class="upload-section">
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-icon">📁</div>
+                        <p class="upload-title">支持 Word、PDF、图片格式</p>
+                        <p class="upload-hint">点击选择或拖拽文件到此处</p>
+                        <input type="file" id="fileInput" accept=".docx" hidden>
+                        <button class="btn-upload" id="selectFileBtn">
+                            <span>+</span> 选择文件
+                        </button>
+                    </div>
+
+                    <!-- 已选文件显示 -->
+                    <div class="file-selected" id="fileSelected" style="display: none;">
+                        <div class="file-icon">📄</div>
+                        <div class="file-info">
+                            <div class="file-name" id="fileName"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                        <button class="btn-icon" id="changeFileBtn" title="更换">🔄</button>
+                    </div>
+                </div>
+
+                <!-- 快速说明 -->
+                <div class="info-section">
+                    <h3 class="info-title">⚡ 快速体验</h3>
+                    <p class="info-desc">无需注册，直接体验完整功能</p>
+                </div>
+            </div>
+
+            <!-- 试卷导航标签页 -->
+            <div class="tab-panel" id="historyTab">
+                <!-- 搜索框 -->
+                <div class="search-section">
+                    <input type="text" class="search-input" id="searchInput" placeholder="🔍 搜索试卷名、题型或日期...">
+                </div>
+
+                <!-- 试卷列表 -->
+                <div class="exam-list-section">
+                    <h3 class="section-title">
+                        <span>只读查试题</span>
+                        <span class="exam-count">共 <span id="totalExams">0</span> 份</span>
+                    </h3>
+                    <div class="exam-list" id="examList">
+                        <div class="loading-text">加载中...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="main-area">
+        <!-- 顶部操作栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title" id="pageTitle">准备开始讲题</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="btn btn-parse" id="aiParseBtn" style="display: none;">
+                    <span class="btn-icon">🤖</span>
+                    <span>AI智能解析</span>
+                </button>
+                <button class="btn btn-generate" id="generateBtn" style="display: none;">
+                    <span class="btn-icon">🚀</span>
+                    <span>生成PPT</span>
+                </button>
+                <button class="btn btn-download" id="downloadBtn" style="display: none;">
+                    <span class="btn-icon">📥</span>
+                    <span>下载PPT</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 内容区域 -->
+        <div class="content-wrapper">
+            <!-- 欢迎屏幕 -->
+            <div class="welcome-view" id="welcomeView">
+                <div class="welcome-content">
+                    <div class="welcome-icon">📖</div>
+                    <h2 class="welcome-title">准备开始讲题</h2>
+                    <p class="welcome-subtitle">请先从左侧面板上传试卷或配置演示项目</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">📤</div>
+                            <div class="feature-name">支持功能</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔍</div>
+                            <div class="feature-name">智能识别解析</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <div class="feature-name">分类答案展示</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">✍️</div>
+                            <div class="feature-name">试卷标注工具</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📂</div>
+                            <div class="feature-name">全局素材管理</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <div class="feature-name">一键生成PPT讲件</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 进度视图 -->
+            <div class="progress-view" id="progressView" style="display: none;">
+                <div class="progress-container">
+                    <h3 class="progress-title" id="progressTitle">处理中...</h3>
+                    <div class="progress-bar-wrap">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                        <span class="progress-text" id="progressText">准备中...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 预览视图 -->
+            <div class="preview-view" id="previewView" style="display: none;">
+                <!-- 统计栏 -->
+                <div class="stats-bar" id="statsBar"></div>
+                
+                <!-- 题目内容 -->
+                <div class="content-display" id="contentDisplay">
+                    <div class="content-placeholder">
+                        <p>点击左侧题目查看详情</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 主题选择弹窗 -->
+    <div class="theme-modal" id="themeModal" style="display: none;">
+        <div class="theme-modal-overlay"></div>
+        <div class="theme-modal-content">
+            <div class="theme-modal-header">
+                <h3>🎨 选择PPT主题</h3>
+                <button class="theme-modal-close" id="closeThemeModal">×</button>
+            </div>
+            <div class="theme-modal-body">
+                <div class="theme-grid" id="themeGrid">
+                    <div class="theme-loading">加载中...</div>
+                </div>
+            </div>
+            <div class="theme-modal-footer">
+                <button class="btn btn-cancel" id="cancelThemeBtn">取消</button>
+                <button class="btn btn-download" id="confirmThemeBtn">确认并下载</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
